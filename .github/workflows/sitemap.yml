@@ -1,0 +1,49 @@
+name: 更新運動工場 sitemap
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"   # 每週一 10:00（台北時間）
+    - cron: "0 2 * * 4"   # 每週四 10:00（台北時間）
+  workflow_dispatch:      # 也能手動按鈕執行
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sitemap
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 產生 sitemap
+        run: python3 generate_sitemap.py
+
+      - name: 記錄狀態（有變動才提交；每月至少提交一次讓排程不被停用）
+        run: |
+          git config user.name "sitemap-bot"
+          git config user.email "sitemap-bot@users.noreply.github.com"
+          date -u +%Y-%m > .heartbeat
+          git add state.json .heartbeat
+          git diff --cached --quiet || git commit -m "更新 sitemap 狀態 $(date -u +%F)"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
