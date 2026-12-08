@@ -7,7 +7,7 @@ on:
   workflow_dispatch:      # 也能手動按鈕執行
   push:
     branches: [main]
-    paths: [generate_sitemap.py, .github/workflows/sitemap.yml]
+    paths: [generate_sitemap.py, .github/workflows/sitemap.yml, static/**]
 
 permissions:
   contents: write
@@ -25,7 +25,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: 產生 sitemap
-        run: python3 generate_sitemap.py
+        run: |
+          python3 generate_sitemap.py
+          cp static/* site/
 
       - name: 記錄狀態（有變動才提交；每月至少提交一次讓排程不被停用）
         run: |
