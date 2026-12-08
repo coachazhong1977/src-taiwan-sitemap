@@ -92,7 +92,7 @@ def is_noindex(html):
 
 def discover():
     """回傳 {path: html}，只含可收錄的頁面。"""
-    seen, queue, pages = set(), list(SEED_PATHS), {}
+    seen, queue, pages, skipped = set(), list(SEED_PATHS), {}, {}
     # 既有 sitemap 也當作入口（固定頁面不會漏）
     status, old = fetch(BASE + "/sitemap.xml")
     if status == 200:
@@ -108,9 +108,11 @@ def discover():
         status, html = fetch(BASE + path)
         if status != 200:
             print(f"[skip] {path} status={status}", file=sys.stderr)
+            skipped[path] = f"status {status}"
             continue
         if is_noindex(html):
             print(f"[skip] {path} has noindex", file=sys.stderr)
+            skipped[path] = "noindex"
             continue
         pages[path] = html
         for link in extract_links(html, BASE + path):
@@ -119,7 +121,7 @@ def discover():
         if len(seen) > 1000:  # 保險：避免無窮迴圈
             print("[warn] over 1000 pages, stop crawling", file=sys.stderr)
             break
-    return pages
+    return pages, skipped
 
 
 def watch_site_sitemaps(state, today):
@@ -157,7 +159,7 @@ def priority(path):
 def main():
     state = load_state()
     old_pages = state.get("pages", {})
-    pages = discover()
+    pages, skipped = discover()
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
     if "/" not in pages or "/news/" not in pages:
@@ -202,6 +204,8 @@ def main():
         "<p>運動工場官網 sitemap 自動產生處：<a href='sitemap.xml'>sitemap.xml</a></p>", "utf-8")
     state["pages"] = new_state
     watch_site_sitemaps(state, today)
+    state["last_run"] = {"date": today, "total": len(new_state), "added": added,
+                         "changed": changed, "removed": removed, "skipped": skipped}
     state["updated"] = today
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")
 

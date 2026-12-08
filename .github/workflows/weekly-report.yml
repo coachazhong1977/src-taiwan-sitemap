@@ -1,0 +1,22 @@
+name: 官網週報
+
+on:
+  schedule:
+    - cron: "0 3 * * 1"   # 每週一 11:00（台北時間），在 sitemap 更新之後
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: 產生週報並開 Issue（GitHub 會寄信通知）
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 weekly_report.py
