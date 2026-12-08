@@ -5,6 +5,9 @@ on:
     - cron: "0 2 * * 1"   # 每週一 10:00（台北時間）
     - cron: "0 2 * * 4"   # 每週四 10:00（台北時間）
   workflow_dispatch:      # 也能手動按鈕執行
+  push:
+    branches: [main]
+    paths: [generate_sitemap.py, .github/workflows/sitemap.yml]
 
 permissions:
   contents: write
@@ -34,6 +37,8 @@ jobs:
           git push
 
       - uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
