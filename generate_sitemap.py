@@ -122,6 +122,24 @@ def discover():
     return pages
 
 
+def watch_site_sitemaps(state, today):
+    """記錄官網自己的 sitemap 檔最後更新時間與網址數，用來判斷它多久更新一次。"""
+    hist = state.setdefault("site_sitemaps", {})
+    for name in ("/sitemap-fts.xml", "/sitemap.xml"):
+        try:
+            req = urllib.request.Request(BASE + name, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                body = r.read().decode("utf-8", "replace")
+                lm = r.headers.get("Last-Modified", "")
+            n = len(re.findall(r"<loc>", body))
+            rec = hist.setdefault(name, [])
+            if not rec or rec[-1]["last_modified"] != lm or rec[-1]["urls"] != n:
+                rec.append({"checked": today, "last_modified": lm, "urls": n})
+                del rec[:-30]
+        except Exception as e:
+            print(f"[warn] watch {name}: {e}", file=sys.stderr)
+
+
 def load_state():
     if STATE_FILE.exists():
         return json.loads(STATE_FILE.read_text("utf-8"))
@@ -183,6 +201,7 @@ def main():
         "<!doctype html><meta charset=utf-8><title>sitemap</title>"
         "<p>運動工場官網 sitemap 自動產生處：<a href='sitemap.xml'>sitemap.xml</a></p>", "utf-8")
     state["pages"] = new_state
+    watch_site_sitemaps(state, today)
     state["updated"] = today
     STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True) + "\n", "utf-8")
 
