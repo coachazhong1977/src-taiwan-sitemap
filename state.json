@@ -1,8 +1,10 @@
 {
  "last_run": {
   "added": [],
-  "changed": [],
-  "date": "2026-12-08",
+  "changed": [
+   "/news_detail/member-return-stories-video/"
+  ],
+  "date": "2026-12-10",
   "removed": [],
   "skipped": {},
   "total": 36
@@ -121,8 +123,8 @@
    "sig": "a09dedd62d36"
   },
   "/news_detail/member-return-stories-video/": {
-   "lastmod": "2026-12-08",
-   "sig": "399e7c5679bc"
+   "lastmod": "2026-12-10",
+   "sig": "c65f37b2cb1a"
   },
   "/news_detail/middle-aged-men-health-passbook/": {
    "lastmod": "2026-12-08",
@@ -159,6 +161,11 @@
     "checked": "2026-12-08",
     "last_modified": "Mon, 07 Dec 2026 12:32:01 GMT",
     "urls": 34
+   },
+   {
+    "checked": "2026-12-10",
+    "last_modified": "Thu, 10 Dec 2026 12:32:04 GMT",
+    "urls": 34
    }
   ],
   "/sitemap.xml": [
@@ -169,5 +176,5 @@
    }
   ]
  },
- "updated": "2026-12-08"
+ "updated": "2026-12-10"
 }
