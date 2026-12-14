@@ -2,17 +2,19 @@
  "last_run": {
   "added": [],
   "changed": [
-   "/news_detail/member-return-stories-video/"
+   "/",
+   "/news/6/",
+   "/news_detail/basketball-injury-return-video/"
   ],
-  "date": "2026-12-10",
+  "date": "2026-12-14",
   "removed": [],
   "skipped": {},
   "total": 36
  },
  "pages": {
   "/": {
-   "lastmod": "2026-12-08",
-   "sig": "377e87efed63"
+   "lastmod": "2026-12-14",
+   "sig": "bc854cba25a4"
   },
   "/about/1/": {
    "lastmod": "2026-12-08",
@@ -67,8 +69,8 @@
    "sig": "d7887dadbda2"
   },
   "/news/6/": {
-   "lastmod": "2026-12-08",
-   "sig": "377e87efed63"
+   "lastmod": "2026-12-14",
+   "sig": "bc854cba25a4"
   },
   "/news/healthcare/": {
    "lastmod": "2026-12-08",
@@ -99,8 +101,8 @@
    "sig": "ce07d97a89a1"
   },
   "/news_detail/basketball-injury-return-video/": {
-   "lastmod": "2026-12-08",
-   "sig": "2176a176549e"
+   "lastmod": "2026-12-14",
+   "sig": "39cf7bf13e74"
   },
   "/news_detail/busy-worker-health-men-women/": {
    "lastmod": "2026-12-08",
@@ -166,6 +168,11 @@
     "checked": "2026-12-10",
     "last_modified": "Thu, 10 Dec 2026 12:32:04 GMT",
     "urls": 34
+   },
+   {
+    "checked": "2026-12-14",
+    "last_modified": "Mon, 14 Dec 2026 12:32:13 GMT",
+    "urls": 34
    }
   ],
   "/sitemap.xml": [
@@ -176,5 +183,5 @@
    }
   ]
  },
- "updated": "2026-12-10"
+ "updated": "2026-12-14"
 }
