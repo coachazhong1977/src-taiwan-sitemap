@@ -1,12 +1,8 @@
 {
  "last_run": {
   "added": [],
-  "changed": [
-   "/",
-   "/news/6/",
-   "/news_detail/basketball-injury-return-video/"
-  ],
-  "date": "2026-12-14",
+  "changed": [],
+  "date": "2026-12-17",
   "removed": [],
   "skipped": {},
   "total": 36
@@ -173,6 +169,11 @@
     "checked": "2026-12-14",
     "last_modified": "Mon, 14 Dec 2026 12:32:13 GMT",
     "urls": 34
+   },
+   {
+    "checked": "2026-12-17",
+    "last_modified": "Wed, 16 Dec 2026 12:32:08 GMT",
+    "urls": 34
    }
   ],
   "/sitemap.xml": [
@@ -183,5 +184,5 @@
    }
   ]
  },
- "updated": "2026-12-14"
+ "updated": "2026-12-17"
 }
